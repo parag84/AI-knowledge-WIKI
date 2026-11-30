@@ -2,17 +2,17 @@
 
 | Topic | Active | Stale | Updated |
 |---|---|---|---|
-| [Agents](agents.md) | 167 | 0 | 2026-11-23 |
-| [Evals](evals.md) | 85 | 0 | 2026-11-23 |
-| [RAG & retrieval](rag.md) | 15 | 0 | 2026-11-23 |
-| [MCP & tools](mcp-tools.md) | 73 | 0 | 2026-11-23 |
-| [Coding agents](coding-agents.md) | 139 | 0 | 2026-11-23 |
-| [UX for AI](ux-for-ai.md) | 124 | 0 | 2026-11-23 |
-| [Infra & cost](infra-cost.md) | 83 | 0 | 2026-11-23 |
-| [Model releases](model-releases.md) | 27 | 0 | 2026-11-23 |
-| [Startups & product](startups-product.md) | 23 | 0 | 2026-11-23 |
-| [Agent memory & context](agent-memory.md) | 27 | 0 | 2026-11-23 |
-| [AI security](ai-security.md) | 56 | 0 | 2026-11-23 |
+| [Agents](agents.md) | 284 | 0 | 2026-11-30 |
+| [Evals](evals.md) | 139 | 0 | 2026-11-30 |
+| [RAG & retrieval](rag.md) | 21 | 0 | 2026-11-30 |
+| [MCP & tools](mcp-tools.md) | 116 | 0 | 2026-11-30 |
+| [Coding agents](coding-agents.md) | 215 | 0 | 2026-11-30 |
+| [UX for AI](ux-for-ai.md) | 197 | 0 | 2026-11-30 |
+| [Infra & cost](infra-cost.md) | 133 | 0 | 2026-11-30 |
+| [Model releases](model-releases.md) | 40 | 0 | 2026-11-30 |
+| [Startups & product](startups-product.md) | 39 | 0 | 2026-11-30 |
+| [Agent memory & context](agent-memory.md) | 62 | 0 | 2026-11-30 |
+| [AI security](ai-security.md) | 102 | 0 | 2026-11-30 |
 
 ## Proposed topics (awaiting approval in `config/topics.yaml`)
 
@@ -26,3 +26,10 @@
 - `spec-driven-development` Spec-driven development: Writing and verifying specs/requirements as the primary artifact handed to coding agents is a recurring theme not cleanly covered by coding-agents or evals.
 - `realtime-multimodal` Real-time multimodal agents: Live voice/vision streaming agents with interruption and frame handling are a distinct architectural and UX theme not fully covered by agents or ux-for-ai.
 - `voice-agents` Voice agents: Full-duplex voice interfaces over agent backends are a distinct design and engineering area that the current taxonomy only partly covers.
+- `developer-wellbeing` Developer wellbeing & AI: Talks about burnout, compulsive use and cognitive load from AI tools are a recurring theme that no current topic captures.
+- `knowledge-graphs-ontologies` Knowledge graphs & ontologies: Neurosymbolic grounding with RDF/OWL/SHACL is a distinct theme from RAG retrieval and recurs as a guardrail technique for agents.
+- `fine-tuning` Fine-tuning & post-training: Talks on LoRA/SFT post-training of open models for agent behavior don't fit cleanly into evals or model-releases.
+- `generative-visual-assets` Generative visual assets: AI generation of editable SVG, icon, illustration and 3D assets is a distinct design-tooling theme not covered by the coding-agents or ux-for-ai tags.
+- `agent-org-design` Agent organisation & people management: Talks like this treat multi-agent systems as org charts with named roles, one-on-ones, morale and handoffs, which is a recurring theme distinct from technical agent architecture.
+- `reliability-sre` Reliability & SRE: SLOs, error budgets, incident management and rollback/roll-forward practices for AI-accelerated systems recur across content and fit only loosely under infra-cost.
+- `agent-standards` Agent standards & interoperability: Specs like MCP, A2A, ACP, Agents MD and now agent-runtime standards are a recurring theme distinct from tool use alone.

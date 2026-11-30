@@ -86,3 +86,35 @@ proposed_topics:
   why: Full-duplex voice interfaces over agent backends are a distinct design and engineering area that the current taxonomy
     only partly covers.
   first_seen_in: jDxKzlGLCas
+- slug: developer-wellbeing
+  name: Developer wellbeing & AI
+  why: Talks about burnout, compulsive use and cognitive load from AI tools are a recurring theme that no current topic captures.
+  first_seen_in: 6zJIyE-Wy_8
+- slug: knowledge-graphs-ontologies
+  name: Knowledge graphs & ontologies
+  why: Neurosymbolic grounding with RDF/OWL/SHACL is a distinct theme from RAG retrieval and recurs as a guardrail technique
+    for agents.
+  first_seen_in: 438fSpJ-FjE
+- slug: fine-tuning
+  name: Fine-tuning & post-training
+  why: Talks on LoRA/SFT post-training of open models for agent behavior don't fit cleanly into evals or model-releases.
+  first_seen_in: ff5o3F_SKO0
+- slug: generative-visual-assets
+  name: Generative visual assets
+  why: AI generation of editable SVG, icon, illustration and 3D assets is a distinct design-tooling theme not covered by the
+    coding-agents or ux-for-ai tags.
+  first_seen_in: 1u0hTd86_HU
+- slug: agent-org-design
+  name: Agent organisation & people management
+  why: Talks like this treat multi-agent systems as org charts with named roles, one-on-ones, morale and handoffs, which is
+    a recurring theme distinct from technical agent architecture.
+  first_seen_in: SRhXgeNluIk
+- slug: reliability-sre
+  name: Reliability & SRE
+  why: SLOs, error budgets, incident management and rollback/roll-forward practices for AI-accelerated systems recur across
+    content and fit only loosely under infra-cost.
+  first_seen_in: do17HkyvGSc
+- slug: agent-standards
+  name: Agent standards & interoperability
+  why: Specs like MCP, A2A, ACP, Agents MD and now agent-runtime standards are a recurring theme distinct from tool use alone.
+  first_seen_in: 3Krz7Rdd4JI

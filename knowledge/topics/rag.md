@@ -2,14 +2,31 @@
 
 > Retrieval-augmented generation, embeddings, search, context engineering over documents.
 
-_15 active · 0 stale · synthesis updated 2026-11-23_
+_21 active · 0 stale · synthesis updated 2026-11-30_
 
 ## Current best understanding
 
-_No synthesis yet._
+**Curated, structured context beats exhaustive retrieval (Nov 2026).** Several independent sources agree. An Anthropic post reports that giving agents every table and dbt file raised accuracy by less than 1% while costing much more time. Agents writing raw SQL guessed business rules wrong until they were grounded in a Looker semantic layer plus Knowledge Catalog (Google demo, 2026-11-17). On the Stainless corpus, raw semantic search scored about 53%, and a Claude-built wiki combined with search beat search alone (2026-11-25). Hierarchical 'beam search without the beam' over about 12k Shopify categories avoids loading all options into context. Exa argues agent search should be semantic and should return roughly 500-character excerpts, cutting tokens about 16x.
+
+**Structure and provenance are the trust layer, and they are a design surface for AX.** Lineage cards (description, dependencies, schema) are called a must-have, because without them agents 'hallucinate badly'. Other structured approaches:
+- GraphRAG and BigQuery Graph (GQL) follow relationships to assemble complete context.
+- Ontologies built on schema.org, PROV-O and SKOS, with OWL inference, add typed relations that can carry provenance.
+
+Claude Data's certified-query badge (Nov 2026, beta) shows one UI pattern for surfacing provenance on AI output.
+
+**Memory and alternative pipelines.** Naive vector RAG over chat history can't resolve stateful conflicts. Vertex AI Memory Bank addresses this with async extraction, deduplication and conflict resolution, injecting about 24 tokens versus about 1,400 for raw RAG. A related pattern splits memory into SQL for exact facts and vectors for meaning, and keeps full task history separate from the per-model prompt render. Alternatives to the classic embed/vector/rerank pipeline include:
+- LLM scoring exposed as a DuckDB SQL function (117 records in 2.3 s).
+- Fully client-side RAG with VectorSearch.js, EmbeddingGemma and Gemma 4 (about 100k paragraphs in about 100 ms), suited to private medical, legal and finance data.
+
+Synthetic enterprise test data from LLMs is too clean to stress these systems realistically.
 
 ## Latest active insights
 
+- RDFS domain/range lets you infer types from relations (an 'orders' triple implies Customer and Product), and OWL adds transitive, inverse ('orders'/'orderedBy'), functional properties and owl:sameAs to merge entities; relations can themselves carry provenance metadata. ([Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley](../videos/2026-11-29-ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley.md), 2026-11-29, relevance 3/5)
+- Jump-start ontologies by borrowing terms from existing vocabularies (schema.org for orders/customers, FOAF for social networks, SKOS for concept arrangement, PROV-O for provenance with entities, activities and agents); his OntoExplorer tool suggests relevant ontologies from a domain description. ([Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley](../videos/2026-11-29-ontologies-as-guardrails-for-agents-frank-coyle-uc-berkeley.md), 2026-11-29, relevance 3/5)
+- Replace the embed, vector DB, retrieve and rerank pipeline with a model call exposed as a SQL function. A DuckDB SELECT scores each resume's probability of matching natural-language criteria and orders by that score; it scanned 117 records in 2.3 s of wall time. ([Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday](../videos/2026-11-28-autocomplete-for-actions-system-one-from-the-ui-to-the-db-sc.md), 2026-11-28, relevance 5/5)
+- LLM-generated synthetic enterprise data is too clean for training: it lacks nulls, legacy fields, duplicates, skew and cross-system disagreement, and rarely reaches a scale that forces pagination and aggregation. ([Why would I ever Fine-Tune a Model? - Ariel Shulman, Nvidia](../videos/2026-11-26-why-would-i-ever-fine-tune-a-model-ariel-shulman-nvidia.md), 2026-11-26, relevance 3/5)
+- On 25 questions over the anonymized corpus of Stainless, the company Anthropic acquired, raw semantic search scored about 53%. A Claude-built wiki improved as more dreaming tokens were spent, and wiki plus search together beat search alone. ([1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic](../videos/2026-11-25-1-000-claude-agents-formalized-fermat-s-last-theorem-lance-m.md), 2026-11-25, relevance 3/5)
 - Each saved dataset is exposed to agents as a simple Markdown-like card with description, dependencies (lineage) and schema; the speaker calls lineage a must-have for agents, saying without it they 'hallucinate badly'. ([Data Agents over S3: Build the Missing Semantic Layer for Files - Dmitry Petrov, DataChain](../videos/2026-11-22-data-agents-over-s3-build-the-missing-semantic-layer-for-fil.md), 2026-11-22, relevance 3/5)
 - Citing an Anthropic blog post, the speaker says giving agents access to everything (all tables, all dbt files) raised accuracy by less than 1% while greatly increasing time spent, so context should be curated rather than exhaustive. ([Data Agents over S3: Build the Missing Semantic Layer for Files - Dmitry Petrov, DataChain](../videos/2026-11-22-data-agents-over-s3-build-the-missing-semantic-layer-for-fil.md), 2026-11-22, relevance 3/5)
 - A GPU-executed, fully local vector database can search around 100,000 paragraphs in about 100 ms. Pairing it with a local Gemma 4 gives fully client-side RAG with no data leaving the device and no per-token cost, which suits medical, legal and finance use cases. ([Web AI at the Edge: Local Vector Search, Gemma 4, & hybrid cloud routing](../videos/2026-11-20-web-ai-at-the-edge-local-vector-search-gemma-4-hybrid-cloud.md), 2026-11-20, relevance 4/5)
@@ -25,10 +42,15 @@ _No synthesis yet._
 - Exa argues agent search must be semantic and token-dense: agent queries average ~12 words (10% are 17+), so keyword search underperforms, and returning extracted ~500-character excerpts instead of whole pages cuts tokens ~16x. ([AIE CODE: Google DeepMind, OpenAI, ArtCraft, Cognition, Exa, Anthropic, Amp, et al](../videos/2026-11-13-aie-code-google-deepmind-openai-artcraft-cognition-exa-anthr.md), 2026-11-13, relevance 4/5)
 - Toolbox currently has a wider catalog of pre-built tools than the managed server. It can combine governed LookML metrics with external sources such as Knowledge Catalog or Spanner in one agent flow. ([Decide which Looker MCP integration is right for you?](../videos/2026-11-13-decide-which-looker-mcp-integration-is-right-for-you.md), 2026-11-13, relevance 3/5)
 - Split agent memory into exact facts stored as structured data (SQL) and meaning/understanding stored in semantic vector memory. Long memory work runs in the background, off the live path. ([Multimodal AI agent architecture: Voice, vision, tools & memory](../videos/2026-11-11-multimodal-ai-agent-architecture-voice-vision-tools-memory.md), 2026-11-11, relevance 4/5)
+- Hierarchical search over a large taxonomy can be done by having a decision model pick the next sub-category at each layer instead of loading all options into context, effectively 'beam search without the beam', with greedy vs top-k choices made in code. ([Your Agent Doesn't Need an LLM for Every Decision - Raymond Weitekamp, OpenProse](../videos/2026-11-10-your-agent-doesn-t-need-an-llm-for-every-decision-raymond-we.md), 2026-11-10, relevance 4/5)
 
 ## Open questions
 
-_None recorded._
+- Does LLM-as-SQL-function scoring scale beyond small tables, or does vector retrieval remain necessary as a first-stage filter?
+- How should provenance, lineage and certification be surfaced in agent UIs (badges, cards, citations) without overwhelming users?
+- Will formal ontologies (RDFS/OWL) earn their maintenance cost for agent grounding versus lighter semantic layers like LookML?
+- How much 'dreaming' or compaction compute is worth spending on wiki or memory distillation compared with better raw search?
+- Can realistic messy synthetic data be generated to evaluate RAG and agents fairly?
 
 ## Changelog
 

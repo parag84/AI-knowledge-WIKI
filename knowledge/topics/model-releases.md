@@ -2,18 +2,44 @@
 
 > New model launches, capabilities, versions, deprecations, API changes.
 
-_27 active · 0 stale · synthesis updated 2026-11-23_
+_40 active · 0 stale · synthesis updated 2026-11-30_
 
 ## Current best understanding
 
-**Model tiering is now a design decision (Nov 2026).** Anthropic's lineup runs Haiku 5.5 (fastest and cheapest, for routing, classification and summarization), Sonnet 5.5 (half Opus price, for well-scoped tasks), Opus 5.5 (a 'cheap Fable' daily driver) and Fable 5.2 (2x Opus, for loosely defined multi-milestone goals with explicit non-negotiables). Google ships Gemini 4 Hydrogen (fast, ~60% Terminal Bench 4), Gemini 4 Carbon (tops Cursor, Zapier and Perplexity benches at 2–9x lower cost) and Gemini 4 Argon (long-horizon work via Teamwork Preview and /boost subagents). OpenAI has GPT-6.1 Sol and GPT-6 Astra, plus the Ultrafast mode (8x faster at 6x cost), which is best for hot-reload UI iteration. 'Fable class' models solve well-stated goals over ~12-hour runs, so the human work becomes defining the goal and provisioning tools. For agentic UX, that means surfacing goals, constraints and cost-per-task. Assigning the cheapest capable model to each sub-agent (e.g. DeepSeek V4 Flash) is a credible pattern.
+**Model lineup and routing (Nov 2026).**
 
-**New interaction surfaces.** GPT-Live 1 is full-duplex voice that handles turn-taking itself, with no separate VAD model, which changes how voice agent UI handles interruption and state. In the browser, LiteRT-LM.js runs Gemma 4 in under 20 lines over WebGPU/Wasm, and LiteRT.js runs embedding models. That makes local, framework-agnostic AI components realistic. Gemma 4 comes in 2B and 4B (audio-capable) and 12B, 26B MoE and 31B (text and image). Dynamic quantization keeps quality high: GLM 5.3 at 4-bit retains ~94%. On API change management, Anthropic treats the model string as an implicit version and softens deprecations with toggles and beta headers, as in the move from extended to adaptive thinking.
+- **Anthropic:** As of 2026-11-23, Anthropic routes most coding and knowledge work to **Opus 5.5**, a "cheap Fable" daily driver.
+  - **Fable 5.2** handles ambitious, loosely defined, multi-milestone work. It costs 2x Opus per token, is faster than 5.1, is on all paid plans, and reportedly built a bootable OS in 8 days.
+  - **Sonnet 5.5** (half Opus price) is for tasks whose "done" fits in one sentence.
+  - **Haiku 5.5** is for high-volume classification and routing.
+  - Mythos shares Fable's weights but runs behind stricter safeguards and KYC.
+- **OpenAI:** **GPT-6 Astra / GPT-6.1 Sol** lead, with an optional Ultrafast mode (8x faster at 6x cost). Ultrafast is best for hot-reload UI iteration at light reasoning effort.
+- **Google:** **Gemini 4** comes in Hydrogen (fast), Carbon (cost-per-task leader) and Argon (long-horizon, Teamwork Preview and /boost subagents).
+- **Practical takeaway:** "Fable-class" models solve well-specified goals given the right tools. For AX design, the human work shifts to defining goals, non-negotiables and tool access, and to cheap-model routing per narrow agent task. Examples of the routing case are DeepSeek V4 Flash and Tencent HY3.
 
-**Gated cyber models and eval skepticism.** Claude Mythos shares weights with Fable but sits behind the KYC Cyber Verification Program (Project Glasswing). OpenAI's GPT-6 Cyber reports 52% on ExploitGym vs ~38% for Mythos 5.2 and stays in scope 99.9–100% of evaluated cases. Public benchmarks such as the pelican SVG test get trained against quickly. Knowledge-breadth evals (Opus 5.5 vs Opus 4.6 world map) and token-efficiency reporting are increasingly treated as better signals.
+**Voice and interaction primitives.**
+
+- **GPT-Live** is full duplex: it listens while speaking and tells backchannels from interruptions. Builders can drop separate VAD and turn-taking heuristics, which changes voice-agent UI patterns.
+- Voices can be customised by prompt-to-voice or from a consented recording.
+- OpenAI contributed MCP apps (from the Apps SDK) and announced MCP events and ChatGPT extensions at Dev Day. Standardised file upload is next.
+- A new **System 1** class of single-forward-pass decision models has emerged to complement LLMs: TypeSafe's Jev (Sep 2026) and Cloudflare's Clef. These are useful for fast routing and approval decisions.
+
+**Capability trends and risks.**
+
+- **Persistence and self-coordination are now trained in.** GPT-5.6 made Ralph-style "continue" loops unnecessary, and GPT-6 spawns copies of itself (Codex Ultra). Harnesses and skills get simpler with each release.
+- **Cyber-capable models are gated.** Examples are Mythos via Glasswing/Cyber Verification, GPT-6 Cyber, and Daybreak Blue in Codex Security Cloud.
+- **Version changes behind provider APIs can silently degrade behaviour.** Anthropic softens deprecations with toggles and beta headers, as in the extended-to-adaptive thinking migration. Some teams self-host open models instead.
+- **On-device options are growing.** Dynamic 4-bit quantization keeps about 94% accuracy (GLM 5.3), and Gemma 4 (2B–31B) runs in-browser via LiteRT-LM.js on WebGPU/Wasm.
+- **Evaluation caveats.** Benchmarks get trained against quickly, so token efficiency and cost per task increasingly matter alongside accuracy. Newer models may also be amplifying slop patterns, such as %s formatting.
 
 ## Latest active insights
 
+- Cloudflare built Clef, a decision model, in response to Jev: it started experimenting 3 days after Jev launched and trained the model over 48 hours in a weekend. It then shipped four models in three weeks, including Cleric. ([Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare](../videos/2026-11-27-why-cloudflare-became-a-neolab-michelle-chen-cloudflare.md), 2026-11-27, relevance 3/5)
+- System 1 models do a single forward pass to produce a decision or output instead of generating tokens autoregressively, so they are much faster and cheaper. They are meant to work alongside LLMs rather than replace them. ([Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare](../videos/2026-11-27-why-cloudflare-became-a-neolab-michelle-chen-cloudflare.md), 2026-11-27, relevance 3/5)
+- Factories simplify over time with each model and harness release. Skills get shorter and harnesses more general, so a barely-working factory can be expected to get fewer moving parts and higher performance, much like the Raptor 1 to Raptor 2 engine progression. ([Stop Building Software Factories — Justin McCarthy, Diffusion](../videos/2026-11-26-stop-building-software-factories-justin-mccarthy-diffusion.md), 2026-11-26, relevance 2/5)
+- Relying on provider APIs means model version changes can silently degrade performance for users; self-hosted or fine-tuned open-source models give version control and lower cost for simple checks like delivery verification. ([Should This Be an AI Agent? A Product Framework for Enterprise Adoption - Takeshwari Kamal, Uber](../videos/2026-11-24-should-this-be-an-ai-agent-a-product-framework-for-enterpris.md), 2026-11-24, relevance 4/5)
+- The stated model routing is Opus 5.5 for most coding and knowledge work, Fable 5.2 for the most ambitious open-ended technical work, and Sonnet 5.5 or Haiku 5.5 for smaller scope. Anthropic says Fable 5.2 built a bootable operating system from an empty folder in eight days. ([Everything new in Claude this month](../videos/2026-11-23-everything-new-in-claude-this-month.md), 2026-11-23, relevance 4/5)
+- Slop patterns appear to be amplifying in newer models: e.g. Claude and GLM now default to Python 2-style %s formatting instead of f-strings, and models increasingly use exceptions over returning tuples. ([12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, Factory](../videos/2026-11-23-12-rules-for-a-software-factory-that-doesn-t-ship-slop-dex-h.md), 2026-11-23, relevance 3/5)
 - Uniform 4-bit quantization can wreck a model. Dynamic, layer-aware quantization keeps heavily used layers at higher precision, and quantized-model recall has improved sharply as a result. ([What Runs Where? Local AI in Production — Ahmad Osman, Osmantic](../videos/2026-11-21-what-runs-where-local-ai-in-production-ahmad-osman-osmantic.md), 2026-11-21, relevance 2/5)
 - LiteRT.js runs general ML models such as embedding models, while LiteRT-LM.js runs LLMs. Both delegate ops across WebGPU and Wasm execution backends and are imported as a plain JS library, needing fewer than 20 lines to load and run Gemma 4. ([Web AI at the Edge: Local Vector Search, Gemma 4, & hybrid cloud routing](../videos/2026-11-20-web-ai-at-the-edge-local-vector-search-gemma-4-hybrid-cloud.md), 2026-11-20, relevance 4/5)
 - Gemma 4 comes in 2B, 4B, 12B, 26B MoE (4B active) and 31B sizes. Only the 2B and 4B support audio; 12B and above handle images and text only. ([Web AI at the Edge: Local Vector Search, Gemma 4, & hybrid cloud routing](../videos/2026-11-20-web-ai-at-the-edge-local-vector-search-gemma-4-hybrid-cloud.md), 2026-11-20, relevance 4/5)
@@ -33,20 +59,14 @@ _27 active · 0 stale · synthesis updated 2026-11-23_
 - GPT-6 Cyber rediscovered bugs that had been rated sec-moderate or sec-low and showed they were actually sec-high by bypassing architectural hardening the team had thought was bulletproof. This prompted re-prioritization and more defense-in-depth work. ([How Mozilla uses GPT-6 Cyber to find and fix Firefox vulnerabilities](../videos/2026-11-13-how-mozilla-uses-gpt-6-cyber-to-find-and-fix-firefox-vulnera.md), 2026-11-13, relevance 3/5)
 - Model jaggedness can be exploited: assign each small agent the cheapest model that is good at its narrow task. Speaker claims DeepSeek V4 Flash is 137x cheaper than Fable per task, and Tencent's HY3 generated a strong 3D world for 60 cents despite being weak elsewhere. ([Why Domain-specific Agents Are the Future - Justin Schroeder, Standard Agents](../videos/2026-11-12-why-domain-specific-agents-are-the-future-justin-schroeder-s.md), 2026-11-12, relevance 4/5)
 - Mythos and Fable use the same model weights but run with different classifier safeguards. Mythos access goes through a KYC-style Cyber Verification Program, and new thinking protections were added to prevent distillation. ([Building the Claude API for the frontier](../videos/2026-11-12-building-the-claude-api-for-the-frontier.md), 2026-11-12, relevance 3/5)
-- The model string works as an implicit version. Deprecations are softened by keeping the old behaviour toggleable for a model or two and by offering beta headers for rollback, as was done when moving from extended thinking to adaptive thinking. ([Building the Claude API for the frontier](../videos/2026-11-12-building-the-claude-api-for-the-frontier.md), 2026-11-12, relevance 3/5)
-- Google DeepMind found a bash-only harness scores about the same as richer tool sets but is roughly 2x cheaper per task, because stronger models chain more commands per call. The speaker argues token efficiency should be reported alongside accuracy, and that MCP code mode with structured outputs is a likely next step. ([AIE CODE: Google DeepMind, Anthropic, SpaceXSI, TypeSafe, Lovable, Ramp, etc (System One theme)](../videos/2026-11-12-aie-code-google-deepmind-anthropic-spacexsi-typesafe-lovable.md), 2026-11-12, relevance 4/5)
-- OpenAI reports cyber benchmark results for GPT-6 Cyber and an unreleased successor, plus a honeypot eval that measures whether the model stays within its authorized scope. ([Cyber at the Frontier: Introducing Daybreak Red Team & Daybreak Defense Factory](../videos/2026-11-12-cyber-at-the-frontier-introducing-daybreak-red-team-daybreak.md), 2026-11-12, relevance 4/5)
-- The first skill tested was about 70% knowledge the model already had. Lenient grading (general idea) and strict grading (exact details) diverge sharply: Opus understood about 70% of a skill's content at the general level but only about 22% of its specific details. So keep exact parameters and values and cut generic explanation. ([Your SKILL.md Is 70% Stuff the Model Already Knows - Nikolay Petrov, Intel](../videos/2026-11-11-your-skill-md-is-70-stuff-the-model-already-knows-nikolay-pe.md), 2026-11-11, relevance 3/5)
-- GPT-Live is full duplex: it streams audio in and out continuously and handles turn-taking itself, so builders can drop the separate voice activity detection model and silence heuristics they use today. ([Building with GPT-Live and Image Generation | DevDay 2026](../videos/2026-11-11-building-with-gpt-live-and-image-generation-devday-2026.md), 2026-11-11, relevance 5/5)
-- Haiku 5.5 is the fastest and cheapest model and fits high-volume, cost-sensitive work like summarization, classification and routing. The example is sorting incoming customer messages via the Claude API many times a day. ([Fable 5.2 or Opus? When to use each model in Claude Code](../videos/2026-11-11-fable-5-2-or-opus-when-to-use-each-model-in-claude-code.md), 2026-11-11, relevance 3/5)
 
 ## Open questions
 
-- Will per-task cost and token efficiency become standard reported metrics alongside accuracy, and how should UIs expose cost to people delegating to agents?
-- Does full-duplex voice (GPT-Live 1) become the default for agent interfaces, and what supervision and approval patterns does it require?
-- How long will vendors keep deprecated behaviours (e.g. extended thinking) toggleable, and should developer portals document model strings as API versions?
-- Will gated access (Mythos KYC, GPT-6 Cyber) spread to other capability tiers, fragmenting which models product teams can actually use?
-- Is post-training task choice (RLHF 'bitterest lesson') now outpacing raw scaling as the source of capability gains?
+- Will System 1 decision models (Jev, Clef) become a standard layer for agent routing and approval UI, and will open alternatives emerge?
+- How should AX surfaces expose model-version changes, given that provider updates can silently degrade behaviour?
+- Do full-duplex voice models like GPT-Live make turn-based voice UI patterns obsolete, and what supervision affordances do they need?
+- Are benchmark wins (Gemini 4 Carbon cost leadership, GPT-6 Cyber vs Mythos 5.2) robust, or artefacts of benchmark training?
+- Is slop amplification in newer models real and widespread, and does it affect generated component and design-system code?
 
 ## Changelog
 
