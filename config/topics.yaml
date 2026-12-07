@@ -118,3 +118,38 @@ proposed_topics:
   name: Agent standards & interoperability
   why: Specs like MCP, A2A, ACP, Agents MD and now agent-runtime standards are a recurring theme distinct from tool use alone.
   first_seen_in: 3Krz7Rdd4JI
+- slug: generative-ui
+  name: Generative UI
+  why: Protocols and patterns like A2UI where agents compose or generate interface components at runtime are a recurring,
+    distinct theme beyond general UX for AI.
+  first_seen_in: gHULwPDLQrI
+- slug: ai-app-builders
+  name: AI app builders / vibe-coded apps
+  why: Prompt-to-app platforms like ChatGPT Sites that bundle hosting, database, auth and sharing are a recurring product
+    category that the existing taxonomy doesn't cover cleanly.
+  first_seen_in: la8wDFOcAbM
+- slug: vibe-coding-app-builders
+  name: Prompt-to-app builders
+  why: Consumer prompt-to-website/app products (ChatGPT Sites and similar) are a distinct category that doesn't fit cleanly
+    under coding-agents, which is developer-focused.
+  first_seen_in: tivikEpFTIY
+- slug: open-standards
+  name: Open standards & interoperability
+  why: Talks about how agent-ecosystem specs (MCP, Agent Skills, Agent Plugins) are governed and adopted don't fit cleanly
+    under tool-use mechanics.
+  first_seen_in: wz9xCv_UHts
+- slug: data-pipelines
+  name: Data pipelines & entity resolution
+  why: Document parsing, deduplication, typed extraction and entity resolution to build agent-ready systems of record is a
+    recurring theme not covered by RAG or memory slugs.
+  first_seen_in: EQHbmhPT4oY
+- slug: cloud-networking
+  name: Cloud & Kubernetes networking
+  why: Infrastructure networking and cluster security content like Kubernetes network policies doesn't fit the AI-focused
+    taxonomy.
+  first_seen_in: pnP8bOq4AOw
+- slug: voice-ux
+  name: Voice & conversational UX
+  why: Voice-first agent interactions such as interruption, turn-taking and multimodal handoffs are a recurring theme not
+    explicitly covered by ux-for-ai.
+  first_seen_in: 5p8CdiQGqV4

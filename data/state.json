@@ -3,42 +3,42 @@
     "AI Engineer": {
       "channel_id": "UCLKPca3kwwd-B59HNr-_lvA",
       "key": "@aiDotEngineer",
-      "last_fetched": "2026-11-30T09:05:01.083027+00:00",
+      "last_fetched": "2026-12-07T10:05:37.760316+00:00",
       "title": "AI Engineer",
       "uploads": "UULKPca3kwwd-B59HNr-_lvA"
     },
     "Agentic AI Foundation": {
       "channel_id": "UCgkApalw5crKXOtr_mqtPQg",
       "key": "@AgenticAI-Foundation",
-      "last_fetched": "2026-11-30T09:05:01.083027+00:00",
+      "last_fetched": "2026-12-07T10:05:37.760316+00:00",
       "title": "Agentic AI Foundation",
       "uploads": "UUgkApalw5crKXOtr_mqtPQg"
     },
     "Anthropic": {
       "channel_id": "UCrDwWp7EBBv4NwvScIpBDOA",
       "key": "@anthropic-ai",
-      "last_fetched": "2026-11-30T09:05:01.083027+00:00",
+      "last_fetched": "2026-12-07T10:05:37.760316+00:00",
       "title": "Anthropic",
       "uploads": "UUrDwWp7EBBv4NwvScIpBDOA"
     },
     "Claude": {
       "channel_id": "UCV03SRZXJEz-hchIAogeJOg",
       "key": "@claude",
-      "last_fetched": "2026-11-30T09:05:01.083027+00:00",
+      "last_fetched": "2026-12-07T10:05:37.760316+00:00",
       "title": "Claude",
       "uploads": "UUV03SRZXJEz-hchIAogeJOg"
     },
     "Google Cloud Tech": {
       "channel_id": "UCJS9pqu9BzkAMNTmzNMNhvg",
       "key": "@googlecloudtech",
-      "last_fetched": "2026-11-30T09:05:01.083027+00:00",
+      "last_fetched": "2026-12-07T10:05:37.760316+00:00",
       "title": "Google Cloud Tech",
       "uploads": "UUJS9pqu9BzkAMNTmzNMNhvg"
     },
     "OpenAI": {
       "channel_id": "UCXZCJLdBC09xxGZ6gcdrc6A",
       "key": "@OpenAI",
-      "last_fetched": "2026-11-30T09:05:01.083027+00:00",
+      "last_fetched": "2026-12-07T10:05:37.760316+00:00",
       "title": "OpenAI",
       "uploads": "UUXZCJLdBC09xxGZ6gcdrc6A"
     }
@@ -47,38 +47,38 @@
     "analyzed": 40,
     "archived": 0,
     "channel_errors": [],
-    "commit_message": "weekly update 2026-W49: 40 new, 0 superseded",
-    "date": "2026-11-30",
-    "digest": "digests/2026-W49.md",
-    "digest_title": "Weekly AI digest 2026-W49",
+    "commit_message": "weekly update 2026-W50: 40 new, 0 superseded",
+    "date": "2026-12-07",
+    "digest": "digests/2026-W50.md",
+    "digest_title": "Weekly AI digest 2026-W50",
     "failed": 0,
     "llm_usage": {
       "cache_read_input_tokens": 124761,
       "calls": 52,
-      "input_tokens": 546515,
-      "output_tokens": 110522
+      "input_tokens": 579058,
+      "output_tokens": 105686
     },
-    "new_insights": 260,
-    "new_videos_found": 31,
+    "new_insights": 243,
+    "new_videos_found": 40,
     "pending_left": 149,
     "proposed_topics": [
-      "developer-wellbeing",
-      "knowledge-graphs-ontologies",
-      "fine-tuning",
-      "generative-visual-assets",
-      "agent-org-design",
-      "reliability-sre",
-      "agent-standards"
+      "generative-ui",
+      "ai-app-builders",
+      "vibe-coding-app-builders",
+      "open-standards",
+      "data-pipelines",
+      "cloud-networking",
+      "voice-ux"
     ],
-    "reinforced": 91,
-    "since": "2026-11-22T09:20:11.833798+00:00",
-    "skipped_short": 22,
+    "reinforced": 127,
+    "since": "2026-11-29T09:05:01.083027+00:00",
+    "skipped_short": 34,
     "stale": 0,
     "superseded": 0,
     "transcript_missing": 1,
     "transcripts_blocked": false,
-    "week": "2026-W49"
+    "week": "2026-W50"
   },
-  "last_success_run": "2026-11-30T09:05:01.083027+00:00",
+  "last_success_run": "2026-12-07T10:05:37.760316+00:00",
   "pending_reconcile": {}
 }

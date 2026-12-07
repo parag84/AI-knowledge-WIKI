@@ -2,17 +2,17 @@
 
 | Topic | Active | Stale | Updated |
 |---|---|---|---|
-| [Agents](agents.md) | 284 | 0 | 2026-11-30 |
-| [Evals](evals.md) | 139 | 0 | 2026-11-30 |
-| [RAG & retrieval](rag.md) | 21 | 0 | 2026-11-30 |
-| [MCP & tools](mcp-tools.md) | 116 | 0 | 2026-11-30 |
-| [Coding agents](coding-agents.md) | 215 | 0 | 2026-11-30 |
-| [UX for AI](ux-for-ai.md) | 197 | 0 | 2026-11-30 |
-| [Infra & cost](infra-cost.md) | 133 | 0 | 2026-11-30 |
-| [Model releases](model-releases.md) | 40 | 0 | 2026-11-30 |
-| [Startups & product](startups-product.md) | 39 | 0 | 2026-11-30 |
-| [Agent memory & context](agent-memory.md) | 62 | 0 | 2026-11-30 |
-| [AI security](ai-security.md) | 102 | 0 | 2026-11-30 |
+| [Agents](agents.md) | 381 | 0 | 2026-12-07 |
+| [Evals](evals.md) | 176 | 0 | 2026-12-07 |
+| [RAG & retrieval](rag.md) | 34 | 0 | 2026-12-07 |
+| [MCP & tools](mcp-tools.md) | 167 | 0 | 2026-12-07 |
+| [Coding agents](coding-agents.md) | 264 | 0 | 2026-12-07 |
+| [UX for AI](ux-for-ai.md) | 284 | 0 | 2026-12-07 |
+| [Infra & cost](infra-cost.md) | 169 | 0 | 2026-12-07 |
+| [Model releases](model-releases.md) | 53 | 0 | 2026-12-07 |
+| [Startups & product](startups-product.md) | 57 | 0 | 2026-12-07 |
+| [Agent memory & context](agent-memory.md) | 89 | 0 | 2026-12-07 |
+| [AI security](ai-security.md) | 146 | 0 | 2026-12-07 |
 
 ## Proposed topics (awaiting approval in `config/topics.yaml`)
 
@@ -33,3 +33,10 @@
 - `agent-org-design` Agent organisation & people management: Talks like this treat multi-agent systems as org charts with named roles, one-on-ones, morale and handoffs, which is a recurring theme distinct from technical agent architecture.
 - `reliability-sre` Reliability & SRE: SLOs, error budgets, incident management and rollback/roll-forward practices for AI-accelerated systems recur across content and fit only loosely under infra-cost.
 - `agent-standards` Agent standards & interoperability: Specs like MCP, A2A, ACP, Agents MD and now agent-runtime standards are a recurring theme distinct from tool use alone.
+- `generative-ui` Generative UI: Protocols and patterns like A2UI where agents compose or generate interface components at runtime are a recurring, distinct theme beyond general UX for AI.
+- `ai-app-builders` AI app builders / vibe-coded apps: Prompt-to-app platforms like ChatGPT Sites that bundle hosting, database, auth and sharing are a recurring product category that the existing taxonomy doesn't cover cleanly.
+- `vibe-coding-app-builders` Prompt-to-app builders: Consumer prompt-to-website/app products (ChatGPT Sites and similar) are a distinct category that doesn't fit cleanly under coding-agents, which is developer-focused.
+- `open-standards` Open standards & interoperability: Talks about how agent-ecosystem specs (MCP, Agent Skills, Agent Plugins) are governed and adopted don't fit cleanly under tool-use mechanics.
+- `data-pipelines` Data pipelines & entity resolution: Document parsing, deduplication, typed extraction and entity resolution to build agent-ready systems of record is a recurring theme not covered by RAG or memory slugs.
+- `cloud-networking` Cloud & Kubernetes networking: Infrastructure networking and cluster security content like Kubernetes network policies doesn't fit the AI-focused taxonomy.
+- `voice-ux` Voice & conversational UX: Voice-first agent interactions such as interruption, turn-taking and multimodal handoffs are a recurring theme not explicitly covered by ux-for-ai.
