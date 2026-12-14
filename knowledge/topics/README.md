@@ -2,17 +2,17 @@
 
 | Topic | Active | Stale | Updated |
 |---|---|---|---|
-| [Agents](agents.md) | 381 | 0 | 2026-12-07 |
-| [Evals](evals.md) | 176 | 0 | 2026-12-07 |
-| [RAG & retrieval](rag.md) | 34 | 0 | 2026-12-07 |
-| [MCP & tools](mcp-tools.md) | 167 | 0 | 2026-12-07 |
-| [Coding agents](coding-agents.md) | 264 | 0 | 2026-12-07 |
-| [UX for AI](ux-for-ai.md) | 284 | 0 | 2026-12-07 |
-| [Infra & cost](infra-cost.md) | 169 | 0 | 2026-12-07 |
-| [Model releases](model-releases.md) | 53 | 0 | 2026-12-07 |
-| [Startups & product](startups-product.md) | 57 | 0 | 2026-12-07 |
-| [Agent memory & context](agent-memory.md) | 89 | 0 | 2026-12-07 |
-| [AI security](ai-security.md) | 146 | 0 | 2026-12-07 |
+| [Agents](agents.md) | 490 | 0 | 2026-12-14 |
+| [Evals](evals.md) | 234 | 0 | 2026-12-14 |
+| [RAG & retrieval](rag.md) | 45 | 0 | 2026-12-14 |
+| [MCP & tools](mcp-tools.md) | 206 | 0 | 2026-12-14 |
+| [Coding agents](coding-agents.md) | 342 | 0 | 2026-12-14 |
+| [UX for AI](ux-for-ai.md) | 354 | 0 | 2026-12-14 |
+| [Infra & cost](infra-cost.md) | 225 | 0 | 2026-12-14 |
+| [Model releases](model-releases.md) | 64 | 0 | 2026-12-14 |
+| [Startups & product](startups-product.md) | 67 | 0 | 2026-12-14 |
+| [Agent memory & context](agent-memory.md) | 128 | 0 | 2026-12-14 |
+| [AI security](ai-security.md) | 193 | 0 | 2026-12-14 |
 
 ## Proposed topics (awaiting approval in `config/topics.yaml`)
 
@@ -40,3 +40,10 @@
 - `data-pipelines` Data pipelines & entity resolution: Document parsing, deduplication, typed extraction and entity resolution to build agent-ready systems of record is a recurring theme not covered by RAG or memory slugs.
 - `cloud-networking` Cloud & Kubernetes networking: Infrastructure networking and cluster security content like Kubernetes network policies doesn't fit the AI-focused taxonomy.
 - `voice-ux` Voice & conversational UX: Voice-first agent interactions such as interruption, turn-taking and multimodal handoffs are a recurring theme not explicitly covered by ux-for-ai.
+- `proactive-agents` Proactive agents: Agents that initiate contact (briefs, alerts, goal pursuit) are a distinct interaction paradigm from request/response assistants and recur as a product category.
+- `ai-for-science` AI for Science: Agent-driven scientific discovery (biology, genome mining, lab validation) is a recurring theme not covered by existing product or agent slugs.
+- `ai-safety-policy` AI safety & policy: Covers frontier-risk disclosure norms, CBRN testing and government testimony, which fit none of the existing product- or engineering-focused topics.
+- `voice-interfaces` Voice & audio interfaces: Real-time voice agents, TTS voice design and transcription are a recurring interaction modality that ux-for-ai and model-releases only partially cover.
+- `open-source-governance` Open source & governance: Several keynotes centre on open weights, neutral foundations and protocol stewardship, which no current slug captures directly.
+- `workflow-orchestration` Workflow orchestration: Agent-authored deterministic workflows (DAGs, Airflow, Dagster) are a recurring production pattern that sits between agents and infra but fits neither cleanly.
+- `agent-observability` Agent observability: Tracing, spans and run-level telemetry for agents is a recurring theme distinct from evals and general infra cost.

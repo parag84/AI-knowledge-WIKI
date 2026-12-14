@@ -153,3 +153,37 @@ proposed_topics:
   why: Voice-first agent interactions such as interruption, turn-taking and multimodal handoffs are a recurring theme not
     explicitly covered by ux-for-ai.
   first_seen_in: 5p8CdiQGqV4
+- slug: proactive-agents
+  name: Proactive agents
+  why: Agents that initiate contact (briefs, alerts, goal pursuit) are a distinct interaction paradigm from request/response
+    assistants and recur as a product category.
+  first_seen_in: GdhaI9s6Unc
+- slug: ai-for-science
+  name: AI for Science
+  why: Agent-driven scientific discovery (biology, genome mining, lab validation) is a recurring theme not covered by existing
+    product or agent slugs.
+  first_seen_in: eog15BLdmh4
+- slug: ai-safety-policy
+  name: AI safety & policy
+  why: Covers frontier-risk disclosure norms, CBRN testing and government testimony, which fit none of the existing product-
+    or engineering-focused topics.
+  first_seen_in: RgXOg5SzkWM
+- slug: voice-interfaces
+  name: Voice & audio interfaces
+  why: Real-time voice agents, TTS voice design and transcription are a recurring interaction modality that ux-for-ai and
+    model-releases only partially cover.
+  first_seen_in: G1vNAkHrKIQ
+- slug: open-source-governance
+  name: Open source & governance
+  why: Several keynotes centre on open weights, neutral foundations and protocol stewardship, which no current slug captures
+    directly.
+  first_seen_in: ijF-QqQzsZM
+- slug: workflow-orchestration
+  name: Workflow orchestration
+  why: Agent-authored deterministic workflows (DAGs, Airflow, Dagster) are a recurring production pattern that sits between
+    agents and infra but fits neither cleanly.
+  first_seen_in: UZsgAXhuc6Y
+- slug: agent-observability
+  name: Agent observability
+  why: Tracing, spans and run-level telemetry for agents is a recurring theme distinct from evals and general infra cost.
+  first_seen_in: ovEpyYxKJPg

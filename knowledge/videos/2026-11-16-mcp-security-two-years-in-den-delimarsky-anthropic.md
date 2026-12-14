@@ -14,7 +14,8 @@ topics:
 - infra-cost
 relevance: 4
 status: active
-superseded_by: []
+superseded_by:
+- 2026-12-10-aaif-first-anniversary-party-live-from-san-francisco
 ---
 
 # MCP Security, Two Years In - Den Delimarsky, Anthropic
@@ -41,7 +42,7 @@ A conference talk by Den Delimarsky, an MCP lead maintainer at Anthropic, review
   - _Relies on:_ DPoP = Demonstrating Proof of Possession; Workload identity federation uses cloud platform identity (GCP, Azure, AWS, Kubernetes) _(as of 2026-11-16)_
 - The workload authorization grant (WAG) is positioned as the path to agent identity: agents get short-lived tokens with embedded policy claims, such as Slack workspace and channel, so downstream services can make authorization decisions instead of relying on a human's borrowed token.
   - _Relies on:_ WAG driven by Paul Carlton; intended as an OAuth standard; Adopted in Claude's agent that runs in Slack (transcribed as 'Cloud Tag') _(as of 2026-11-16)_
-- MCP adoption scale makes any security mistake costly: cumulative SDK and reference server downloads reached 4.17 billion, and the TypeScript SDK alone has close to 300,000 dependent public GitHub repositories.
+- ~~MCP adoption scale makes any security mistake costly: cumulative SDK and reference server downloads reached 4.17 billion, and the TypeScript SDK alone has close to 300,000 dependent public GitHub repositories.~~ ~~superseded~~ → replaced by [AAIF First Anniversary Party - LIVE from San Francisco](../videos/2026-12-10-aaif-first-anniversary-party-live-from-san-francisco.md): MCP downloads now >5B (Dec 2026), replacing the 4.17B figure from November
   - _Relies on:_ 4.17 billion cumulative downloads, up from 3 billion in September; ~300,000 public GitHub repos depend on the TypeScript SDK; ~25,000 depend on the Python SDK; SDKs in TypeScript, Python, Go, Java, Rust, C# _(as of 2026-11-16)_
 
 ## Tools, models & APIs mentioned

@@ -15,7 +15,8 @@ topics:
 - agent-memory
 relevance: 4
 status: active
-superseded_by: []
+superseded_by:
+- 2026-12-12-how-to-get-the-most-out-of-claude-duet
 ---
 
 # Everything new in Claude this month
@@ -30,7 +31,7 @@ A 4.5-minute monthly product recap from Anthropic covering new Claude models and
 
 ## Key insights
 
-- Claude Duet inverts the prompt-response model. It sends a morning brief, monitors connected apps and messages the user only when something needs attention, and it runs background tasks on its own virtual machine so the user's laptop doesn't need to stay on.
+- ~~Claude Duet inverts the prompt-response model. It sends a morning brief, monitors connected apps and messages the user only when something needs attention, and it runs background tasks on its own virtual machine so the user's laptop doesn't need to stay on.~~ ~~superseded~~ → replaced by [How to get the most out of Claude Duet](../videos/2026-12-12-how-to-get-the-most-out-of-claude-duet.md): Claude Duet is now out of research preview (Dec 2026), no longer waitlist-only
   - _Relies on:_ Claude Duet is a research preview with a waitlist; Initial availability: Pro, Max and Ultra subscribers in the US; Runs tasks on its own virtual machine _(as of 2026-11-23)_
 - Before a sensitive action such as sending a message or making a payment, Duet shows exactly what it is about to do and waits for approval. This is a concrete approval-gate pattern for delegated agents.
   - _Relies on:_ Approval is required for sensitive actions like sending messages or paying _(as of 2026-11-23)_
