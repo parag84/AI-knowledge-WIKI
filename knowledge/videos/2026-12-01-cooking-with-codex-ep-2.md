@@ -13,7 +13,8 @@ topics:
 - evals
 relevance: 2
 status: active
-superseded_by: []
+superseded_by:
+- 2026-12-18-what-s-new-with-gpt-6-3-astra
 ---
 
 # Cooking with Codex: Ep. 2
@@ -32,7 +33,7 @@ A light-hearted OpenAI cooking-show episode where hosts make a grilled cheese wh
   - _Relies on:_ Decisions API; inputs: image or text; outputs: numerical value, yes-no, or true/false _(as of 2026-12-01)_
 - ChatGPT Images 2.6 is described as faster and more precise than before and adds GIF generation.
   - _Relies on:_ ChatGPT Images 2.6; supports GIFs _(as of 2026-12-01)_
-- GPT-6.2 Astra is pitched as frontier on 'Agents last exam' and other benchmarks, while Sol is positioned as the daily driver for coding and knowledge work.
+- ~~GPT-6.2 Astra is pitched as frontier on 'Agents last exam' and other benchmarks, while Sol is positioned as the daily driver for coding and knowledge work.~~ ~~superseded~~ → replaced by [What’s new with GPT-6.3 Astra?](../videos/2026-12-18-what-s-new-with-gpt-6-3-astra.md): GPT-6.3 Astra (Codex Persistent mode) replaces GPT-6.2 Astra as OpenAI's frontier coding model
   - _Relies on:_ GPT-6.2 Astra; Sol; Agents last exam benchmark _(as of 2026-12-01)_
 - GPT-6.1 Terra is designed for visual tasks and is claimed to be very strong at computer use, with uses ranging from image segmentation to robotics.
   - _Relies on:_ GPT-6.1 Terra; computer use; image segmentation; robotics _(as of 2026-12-01)_

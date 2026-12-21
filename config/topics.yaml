@@ -187,3 +187,32 @@ proposed_topics:
   name: Agent observability
   why: Tracing, spans and run-level telemetry for agents is a recurring theme distinct from evals and general infra cost.
   first_seen_in: ovEpyYxKJPg
+- slug: content-provenance
+  name: Content provenance & watermarking
+  why: Watermarking, AI-content detection and provenance (SynthID and similar) is a recurring trust theme that doesn't fit
+    security or UX cleanly.
+  first_seen_in: JG828EQl9gg
+- slug: voice-ai
+  name: Voice & real-time speech AI
+  why: Real-time speech-to-speech translation and voice agents are a recurring theme with distinct UX and latency concerns
+    not covered by existing topics.
+  first_seen_in: AcJdHN6pkE8
+- slug: physical-engineering
+  name: AI for hardware & physical engineering
+  why: Agents doing CAD, PCB layout and fabrication workflows are a distinct domain that no existing topic covers.
+  first_seen_in: lmYbIq5JTno
+- slug: accessibility-ai
+  name: Accessibility & AI
+  why: Voice- and agent-driven computer control for disabled users is a distinct theme that existing UX-for-AI tagging doesn't
+    capture specifically.
+  first_seen_in: HyCI00V-rDA
+- slug: agentic-web-standards
+  name: Agentic web & browser standards
+  why: Browser-level specs like WebMCP, co-browsing and in-page agents are a distinct theme from server-side MCP and recur
+    in web/platform talks.
+  first_seen_in: 8IwsoNrZW1U
+- slug: multi-owner-agent-networks
+  name: Multi-owner agent networks
+  why: Agent-to-agent collaboration across different human owners, with identity, accountability and delegated authority,
+    is a distinct theme from single-owner multi-agent orchestration.
+  first_seen_in: j5fVujCZtu8

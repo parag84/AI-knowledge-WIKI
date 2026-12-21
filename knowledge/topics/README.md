@@ -2,17 +2,17 @@
 
 | Topic | Active | Stale | Updated |
 |---|---|---|---|
-| [Agents](agents.md) | 490 | 0 | 2026-12-14 |
-| [Evals](evals.md) | 234 | 0 | 2026-12-14 |
-| [RAG & retrieval](rag.md) | 45 | 0 | 2026-12-14 |
-| [MCP & tools](mcp-tools.md) | 206 | 0 | 2026-12-14 |
-| [Coding agents](coding-agents.md) | 342 | 0 | 2026-12-14 |
-| [UX for AI](ux-for-ai.md) | 354 | 0 | 2026-12-14 |
-| [Infra & cost](infra-cost.md) | 225 | 0 | 2026-12-14 |
-| [Model releases](model-releases.md) | 64 | 0 | 2026-12-14 |
-| [Startups & product](startups-product.md) | 67 | 0 | 2026-12-14 |
-| [Agent memory & context](agent-memory.md) | 128 | 0 | 2026-12-14 |
-| [AI security](ai-security.md) | 193 | 0 | 2026-12-14 |
+| [Agents](agents.md) | 581 | 0 | 2026-12-21 |
+| [Evals](evals.md) | 271 | 0 | 2026-12-21 |
+| [RAG & retrieval](rag.md) | 49 | 0 | 2026-12-21 |
+| [MCP & tools](mcp-tools.md) | 240 | 0 | 2026-12-21 |
+| [Coding agents](coding-agents.md) | 415 | 0 | 2026-12-21 |
+| [UX for AI](ux-for-ai.md) | 456 | 0 | 2026-12-21 |
+| [Infra & cost](infra-cost.md) | 258 | 0 | 2026-12-21 |
+| [Model releases](model-releases.md) | 78 | 0 | 2026-12-21 |
+| [Startups & product](startups-product.md) | 89 | 0 | 2026-12-21 |
+| [Agent memory & context](agent-memory.md) | 153 | 0 | 2026-12-21 |
+| [AI security](ai-security.md) | 228 | 0 | 2026-12-21 |
 
 ## Proposed topics (awaiting approval in `config/topics.yaml`)
 
@@ -47,3 +47,9 @@
 - `open-source-governance` Open source & governance: Several keynotes centre on open weights, neutral foundations and protocol stewardship, which no current slug captures directly.
 - `workflow-orchestration` Workflow orchestration: Agent-authored deterministic workflows (DAGs, Airflow, Dagster) are a recurring production pattern that sits between agents and infra but fits neither cleanly.
 - `agent-observability` Agent observability: Tracing, spans and run-level telemetry for agents is a recurring theme distinct from evals and general infra cost.
+- `content-provenance` Content provenance & watermarking: Watermarking, AI-content detection and provenance (SynthID and similar) is a recurring trust theme that doesn't fit security or UX cleanly.
+- `voice-ai` Voice & real-time speech AI: Real-time speech-to-speech translation and voice agents are a recurring theme with distinct UX and latency concerns not covered by existing topics.
+- `physical-engineering` AI for hardware & physical engineering: Agents doing CAD, PCB layout and fabrication workflows are a distinct domain that no existing topic covers.
+- `accessibility-ai` Accessibility & AI: Voice- and agent-driven computer control for disabled users is a distinct theme that existing UX-for-AI tagging doesn't capture specifically.
+- `agentic-web-standards` Agentic web & browser standards: Browser-level specs like WebMCP, co-browsing and in-page agents are a distinct theme from server-side MCP and recur in web/platform talks.
+- `multi-owner-agent-networks` Multi-owner agent networks: Agent-to-agent collaboration across different human owners, with identity, accountability and delegated authority, is a distinct theme from single-owner multi-agent orchestration.
