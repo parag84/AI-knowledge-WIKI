@@ -216,3 +216,32 @@ proposed_topics:
   why: Agent-to-agent collaboration across different human owners, with identity, accountability and delegated authority,
     is a distinct theme from single-owner multi-agent orchestration.
   first_seen_in: j5fVujCZtu8
+- slug: agent-governance
+  name: Agent governance
+  why: Enterprise control planes for agents (registries, identity delegation, policy enforcement, gateways, kill switches)
+    are a recurring theme that spans security, observability and ops but is not cleanly covered by a single existing slug.
+  first_seen_in: 7vnPC2dtgNc
+- slug: agent-developer-experience
+  name: Agent developer experience (AX for tools)
+  why: Designing CLIs, MCP servers, help text and docs where the primary user is an agent is a recurring theme not fully captured
+    by mcp-tools or ux-for-ai.
+  first_seen_in: rS36lYuvXQ8
+- slug: ai-finops
+  name: AI FinOps & spend governance
+  why: Token spend attribution, forecasting, budgets and ROI across providers and org hierarchies is a growing theme that
+    infra-cost only partly covers.
+  first_seen_in: KdG9OSOtJOA
+- slug: post-training-rl
+  name: Post-training & RL fine-tuning
+  why: Fine-tuning and reinforcement learning of agent models is a recurring theme not covered by model-releases or infra-cost.
+  first_seen_in: 3nDMYV-QHLs
+- slug: multiplayer-agents
+  name: Multiplayer / collaborative agent workflows
+  why: Human-agent-human collaboration patterns (shared threads, handoffs, mentions into agent sessions) are an emerging theme
+    that existing slugs only partly cover.
+  first_seen_in: Enn9dVrRXAo
+- slug: accessibility
+  name: Accessibility
+  why: Accessible output from AI-generated UI (semantic HTML, keyboard support, ARIA discipline) is a recurring theme that
+    no existing topic covers.
+  first_seen_in: YV1x6gCdgQA

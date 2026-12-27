@@ -2,44 +2,55 @@
 
 > Model Context Protocol, tool use, function calling, connectors, agent-to-tool interfaces.
 
-_240 active · 0 stale · synthesis updated 2026-12-21_
+_270 active · 0 stale · synthesis updated 2026-12-27_
 
 ## Current best understanding
 
-**MCP is the settled agent-to-tool layer (Dec 2026). The design work has moved to the UI and permission surfaces around it.** MCP has passed 5B downloads, and 86% of AAIF respondents use it. OpenAI backs it along with MCP Apps, skills and plugins. The July 2026 spec (2026-07-28) made the core stateless and moved tasks and skills into extensions. The next spec release is due end of March 2027, with i18n (SEP-2792). For Parag the richest surface is **MCP Apps / ChatGPT plugin extensions**:
-- A tool links to an HTML UI resource, and entry points add sidebar, side-panel or full-page homes.
-- `update model context` turns UI selection into conversational context.
-- @-mention search comes from a read-only tool.
-- Settings render as native controls through read and update tools.
-- As of Dec 18 2026, extensions can request camera, location and microphone permissions, and expose **WebMCP** front-end tools so the agent can manipulate the embedded UI.
+**MCP is the de facto agent-to-tool standard, and its UI layer is now the main design surface (Dec 2026).** AAIF reports 86% adoption and more than 5B downloads, and OpenAI has converged on MCP, MCP Apps, Agent Skills, Agent Plugins and AGENTS.md. For AX and AI component work, the key surfaces are:
 
-WebMCP (origin trial, Dec 2026) is the client-side counterpart to server-side MCP:
-- It has an imperative JS API and a declarative HTML-attribute API.
-- It has `readOnly`, untrusted-content and consequential hints. The consequential hint means returning to the user before actions like checkout.
-- Cited benchmarks put it 2.5–7.5x faster than DOM actuation.
-- A polyfill and a React/Vue hook make it adoptable today.
+- **MCP Apps:** a resource URI links a tool to its HTML UI, and the front end calls `update model context` and `send message`.
+- **ChatGPT/Codex plugin extensions:** entry points for sidebar, side panel, full page and composer; read-only @-mention search tools; settings rendered from read/update tools; onboarding skills in plugin.json.
+- **WebMCP:** in origin trial (Dec 2026). It offers imperative JS and declarative HTML APIs, plus `readOnly`, untrusted-content and consequential hints. It is reported as 2.5–7.5x faster than DOM actuation, and ChatGPT plugins now expose front-end WebMCP tools.
 
-This is directly relevant to Lit and design-system components that could declare their own agent-callable actions.
+Approval UX converges on a few patterns. Read-only tools are auto-approved. Destructive tools get an intent check and per-call consent (annotations are required for OpenAI submission, and unannotated MCP tools are treated as destructive). Interactive connectors (Claude: Adobe, Atlassian, Box) approve each action. Teams default to drafts rather than sends, and keep irreversible actions behind human UI (Sentry omits delete-project). Newly added connector tools should default to blocked.
 
-**Packaging and trust.**
-- Skills use three-stage progressive disclosure. Use a single skill for narrow jobs, and a plugin (plugin.json bundling skills, MCP servers and rules) only for whole domains. This was reconfirmed Dec 15 2026 with the Google Cloud Developer plugin.
-- OpenAI's plugin portal validates zip submissions and requires tool annotations: read-only tools are auto-approved, destructive ones need explicit consent. It also rescans hosted MCP servers daily, so new tools go live without resubmission.
-- Connectors can silently gain capabilities, as when the Gmail connector added a send tool. Treat them as pinned dependencies and default new tools to approval.
-- 'Allow' click-fatigue pushes toward auto modes backed by classifiers. Antigravity, for example, offers review, auto and turbo tiers at global, project and conversation levels.
-- Real safety comes from:
-  - credentials injected at the egress point, never in the sandbox;
-  - sandbox-only toolsets;
-  - per-user identity (eve's framework-rendered connect card, ChatGPT Sites' builder-vs-visitor identity);
-  - enterprise-managed auth (ID-JAG/EMA), CIMD and Protected Resource Metadata.
+**Protocol and identity.** The July 2026 MCP spec (2026-07-28) made the core stateless: discover replaces initialize, list responses carry a TTL, and tasks, skills, roots and sampling moved to extensions or were deprecated. Releases are twice-yearly, with the next due end of March 2027; it is expected to include i18n via SEP-2792. Extensions such as events (ChatGPT is the first client), skills over MCP (Claude Code beta), tasks and code mode are diverging across clients, so check MCPJam's capability matrix before relying on one.
 
-**Tool design and evals.**
-- Context cost is shrinking as harnesses defer or filter tools. Netlify found 500 tools fine, and OpenAI sets no ChatGPT limit. Others still advise ≤50 tools, or a CLI for huge APIs.
-- Code mode cuts tokens sharply, for example ~1M to ~60k on a 150-ticket Linear task.
-- Write tools should return verifiable IDs and support an 'unknown' result state.
-- Evaluate end to end from a user prompt and grade the tool path, not the agent's final text. Server telemetry misleads, and polling tools inflate call counts.
+Auth is OAuth 2.1 with Protected Resource Metadata (RFC 9728). CIMD is replacing Dynamic Client Registration. Enterprise-Managed Authorization (ID-JAG) is live in Claude.
+
+The production security pattern is consistent across vendors: zero-credential sandboxes, egress-proxy credential injection with allow lists (Google Credentials API, Claude vault), and gateway-enforced policy with registries, per-agent identity and a kill switch. Two threats are confirmed: poisoned tool descriptions and supply-chain attacks (for example, the spoofed postmark-mcp package).
+
+**Tool design and packaging.** Use a single skill (a SKILL.md folder with progressive disclosure) for one workflow. Use a plugin.json bundle when a domain needs multiple skills, MCP servers and rules. Agent Plugins is the cross-client format, with hooks targeted for v1.1. Google's Modern Web Guidance 1.0 ships web expertise as skills. Skill curation, not availability, is now the bottleneck.
+
+Guidance on tool counts conflicts. Netlify and OpenAI say harness tool search makes 500 tools fine, while Looker says to keep it to about 50 and use a CLI beyond that.
+
+Several agent-experience practices are well supported:
+
+- Cap and paginate outputs, saying how to get more.
+- Add selection flags where agents repeatedly pipe output.
+- Treat help text, skills and errors as the interface.
+- Give CLI parity to every UI action.
+- Return "unknown" and IDs from write tools.
+- Mint idempotency keys in the orchestrator.
+- Grade tool trajectories and real end state, not the agent's self-report.
+
+Code mode is rising (Codex, OpenCode, Cloudflare origin), but embedded runtimes isolate only the glue code, not the tools it calls.
 
 ## Latest active insights
 
+- Google's Modern Web Guidance 1.0 packages web platform expertise, best practices and browser compatibility data as skills for coding agents. It is free and works with common coding agents. ([Inside the No AI Slop Manifesto (with author Philip Kiely)](../videos/2026-12-27-inside-the-no-ai-slop-manifesto-with-author-philip-kiely.md), 2026-12-27, relevance 3/5)
+- Coding agents become more effective for a specific app when customized in four ways. Use MCP to connect external services (e.g., UI design tools), Agent Skills to teach new tricks, an AGENTS.md file for ground rules and project priorities, and agent swarms (natively supported in Antigravity). ([How mobile AI coding changed in 2026: 5 big shifts (iOS & Android)](../videos/2026-12-26-how-mobile-ai-coding-changed-in-2026-5-big-shifts-ios-androi.md), 2026-12-26, relevance 3/5)
+- The desktop app became a command center with a built-in browser and PDF viewer next to the chat, scheduled background automations, and a plugin marketplace. The marketplace syncs with the CLI and includes Figma, Linear, Notion, Stripe and Vercel. ([Same model, 3x better: Inside Google Antigravity's first year](../videos/2026-12-24-same-model-3x-better-inside-google-antigravity-s-first-year.md), 2026-12-24, relevance 3/5)
+- Antigravity runs one shared harness across 10 surfaces: a desktop app, editor extensions, a CLI, and a Python SDK. The CLI supports Agent Client Protocol, so it can plug into editors and supervisor software that aren't officially supported. ([Same model, 3x better: Inside Google Antigravity's first year](../videos/2026-12-24-same-model-3x-better-inside-google-antigravity-s-first-year.md), 2026-12-24, relevance 3/5)
+- Skills came out of a failed first attempt at Cowork, which aimed to make Claude Code usable for non-coders. The team built skills first to bridge user inputs to good outcomes, then returned to Cowork about nine months later. ([Jared Kaplan and Dianne Penn: Building for the next model](../videos/2026-12-22-jared-kaplan-and-dianne-penn-building-for-the-next-model.md), 2026-12-22, relevance 4/5)
+- Because the canvas app is a standalone sandboxed page, its action buttons copy a ready-to-paste prompt with the email's context embedded instead of calling the agent directly. A queue lets the user batch several actions into one paste back to the agent. ([Build a custom Smart Inbox with Gemini agent (no code)](../videos/2026-12-22-build-a-custom-smart-inbox-with-gemini-agent-no-code.md), 2026-12-22, relevance 4/5)
+- Third-party connectors like GitHub act as the user (connected-app style), with scoping controlled per provider. The presenter deliberately saves output as Gmail drafts rather than sending, because the agent's tone is only about 95% of the way to his voice. ([Connect Gemini to your data: Search, connectors & no-code apps](../videos/2026-12-22-connect-gemini-to-your-data-search-connectors-no-code-apps.md), 2026-12-22, relevance 4/5)
+- Drive search only looks at titles and introductions and makes Gemini open files one by one, which the speaker says works for roughly a hundred documents. The Agent Retrieval connector instead pre-indexes every page from a Cloud Storage bucket for keyword plus semantic search and returns cited answers in seconds, with admins scoping which user groups can access which library. ([Connect Gemini to your data: Search, connectors & no-code apps](../videos/2026-12-22-connect-gemini-to-your-data-search-connectors-no-code-apps.md), 2026-12-22, relevance 4/5)
+- Firebase AI Logic lets mobile and web apps call Gemini directly without exposing API keys, and the Firebase Genkit SDK unifies cloud calls with on-device Gemini Nano (Android) and Apple Foundation Models (iOS) for hybrid AI features. ([AI coding in 2026 & what's next in 2027 (from Google engineers)](../videos/2026-12-21-ai-coding-in-2026-what-s-next-in-2027-from-google-engineers.md), 2026-12-21, relevance 3/5)
+- Gemini for Workspace connects to Slack, Microsoft 365, Jira, Salesforce, ServiceNow and custom MCP connectors, so the agent-hub pattern isn't limited to Google tools. ([We spent an entire workday without leaving the Gemini agent](../videos/2026-12-21-we-spent-an-entire-workday-without-leaving-the-gemini-agent.md), 2026-12-21, relevance 3/5)
+- Krieger has Claude generate n-of-one disposable software. For example, he built a one-email-at-a-time triage artifact on top of the Gmail MCP in about 5 minutes, and he asks Claude Code to create a dashboard suited to each goal-driven workflow. Data and relationships persist while the UI becomes malleable. ([Mike Krieger x David Rosenthal: What's next for startups](../videos/2026-12-21-mike-krieger-x-david-rosenthal-what-s-next-for-startups.md), 2026-12-21, relevance 4/5)
+- Closing best practices: demand standard interfaces, give developers agent traces, federate identity across systems, own agent policies and enforce them via a gateway, and run evals for everything. ([Keynote: Shipping Autonomous Agents Safely with Open Standards,... - Rao Surapaneni, Google](../videos/2026-12-21-keynote-shipping-autonomous-agents-safely-with-open-standard.md), 2026-12-21, relevance 3/5)
+- Routing all agent actions through a secure agent gateway enables a kill switch when an agent 'goes rogue'. That makes gateway-level enforcement the recommended place for policy. ([Keynote: Shipping Autonomous Agents Safely with Open Standards,... - Rao Surapaneni, Google](../videos/2026-12-21-keynote-shipping-autonomous-agents-safely-with-open-standard.md), 2026-12-21, relevance 3/5)
 - Astra natively understands audio and video rather than transcribing or sampling frames; in Codex a preinstalled Video Understanding plugin handles it, while in the API you enable a video tool and the model decides which parts to watch. ([GPT-6.3 Astra for Developers](../videos/2026-12-19-gpt-6-3-astra-for-developers.md), 2026-12-19, relevance 4/5)
 - Other updates: Claude on Apple Watch on every plan, redesigned iPhone app on iOS 26+, voice 'quick write' dictation in almost any desktop app plus live translation, and a QuickBooks integration in the US. ([Everything new in Claude this month](../videos/2026-12-19-everything-new-in-claude-this-month.md), 2026-12-19, relevance 4/5)
 - Claude can generate a Home Screen widget from a natural-language description, pull data from a connected app (e.g. email) after explicit permission, iterate via redesign prompts, and keep updating while the app is closed. ([Everything new in Claude this month](../videos/2026-12-19-everything-new-in-claude-this-month.md), 2026-12-19, relevance 4/5)
@@ -52,27 +63,14 @@ This is directly relevant to Lit and design-system components that could declare
 - Developers can integrate SynthID image detection through the Gemini Platform API, which is in early preview. Detection is also supported inside Gemini. ([How we ACTUALLY detect if something is AI (SynthID explained)](../videos/2026-12-17-how-we-actually-detect-if-something-is-ai-synthid-explained.md), 2026-12-17, relevance 2/5)
 - iMessage access via Linq's sandbox put several attendees on a waitlist, likely because of physical Mac hardware limits. Terminal simulation and Telegram's bot API are lower-friction alternatives, while WhatsApp needs a Meta developer key and Twilio needs KYC and 2FA. ([Build a Personal Agent with Exa Search — Jakub Hojsan, Exa](../videos/2026-12-17-build-a-personal-agent-with-exa-search-jakub-hojsan-exa.md), 2026-12-17, relevance 3/5)
 - Exa splits its offering by job: Search for query-to-URLs-and-passages, Contents for fetching static pages from cache or crawl, Agent for deep-research-style orchestrated searches with structured cited output, and Monitors for topic or field change feeds on a cadence. Dynamic JavaScript-rendered pages are better handled by a browser tool such as Kernel. ([Build a Personal Agent with Exa Search — Jakub Hojsan, Exa](../videos/2026-12-17-build-a-personal-agent-with-exa-search-jakub-hojsan-exa.md), 2026-12-17, relevance 3/5)
-- Antigravity offers permission tiers (request review, auto, turbo) at global, project and conversation levels, plan mode, browser sub-agent, an image-generator sub-agent to visualize clickable UI before coding, /learn to turn a conversation into a reusable skill, and mobile remote control of desktop agents. ([DevFest 12 hour live stream](../videos/2026-12-16-devfest-12-hour-live-stream.md), 2026-12-16, relevance 3/5)
-- Advanced and higher-tier features include: functional validation against Jira, Linear or Slack context; a 'knowledge' feature that learns conventions and false positives from feedback weighted by reviewer seniority; cross-repo and cross-PR breakage analysis with a repository dependency graph; and agentic security via a partnership with OpenAI ('Daybreak'), for issues such as prompt injection. ([Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar](../videos/2026-12-16-hands-on-gitar-an-ai-code-verification-agent-for-your-ci-tay.md), 2026-12-16, relevance 3/5)
-- A Kiro Crew app goes beyond an agent plugin (skills + MCP servers). It also bundles cron jobs, memory, calls to the harness API, and a UI bundle that renders a custom interface. ([Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS](../videos/2026-12-16-build-your-first-kiro-crew-app-arundeep-nagaraj-dan-kiuna-aw.md), 2026-12-16, relevance 4/5)
-- All of the accumulated rules (opening, logging, fast sync, full refresh) were packaged into a reusable Gemini Skill called "command center". The skill can be saved, viewed, shared with teammates, includes auto-written tests, and is listed under sidebar > Customize, with schedules shown under Scheduled. ([How to make a self-updating work tracker in Gemini (no code)](../videos/2026-12-15-how-to-make-a-self-updating-work-tracker-in-gemini-no-code.md), 2026-12-15, relevance 4/5)
-- Most Agents CLI commands are framework-agnostic, and the framework-specific remainder is handled by an Extension System driven by one config file, so teams don't have to fork the CLI. ([Why AI agent prototypes fail in production (and how Agents CLI fixes it)](../videos/2026-12-15-why-ai-agent-prototypes-fail-in-production-and-how-agents-cl.md), 2026-12-15, relevance 3/5)
-- Codex can be extended with domain plugins: the open-source Physical Engineering plugin lets it drive CAD modeling and KiCad PCB layout, not just code. ([Designing a Drone from Scratch with Codex](../videos/2026-12-15-designing-a-drone-from-scratch-with-codex.md), 2026-12-15, relevance 2/5)
-- The Google Cloud Developer plugin grounds answers in live docs via the Developer Knowledge MCP server, adds IAM and billing guardrails, and gives on-demand access to 150+ Google Cloud skills; the installed version shown lists five skills, one rule and one MCP server. ([Prompts vs skills: Why long prompts fail AI coding agents](../videos/2026-12-15-prompts-vs-skills-why-long-prompts-fail-ai-coding-agents.md), 2026-12-15, relevance 4/5)
-- Use a single standalone skill for narrow workflows like PR formatting or a database migration; wrapping one skill in a plugin is overkill. Plugins pay off when a domain needs multiple skills, live MCP servers and routing rules bundled via a plugin.json manifest. ([Prompts vs skills: Why long prompts fail AI coding agents](../videos/2026-12-15-prompts-vs-skills-why-long-prompts-fail-ai-coding-agents.md), 2026-12-15, relevance 4/5)
-- A skill is just a portable folder containing a SKILL.md with short metadata describing when to use it, Markdown instructions on how to do the job, and optional folders for helper scripts or reference docs. ([Prompts vs skills: Why long prompts fail AI coding agents](../videos/2026-12-15-prompts-vs-skills-why-long-prompts-fail-ai-coding-agents.md), 2026-12-15, relevance 4/5)
-- Suggestions are generated from data the user uploaded or connected. A pay stub reveals existing 401(k) contributions, which prompts a suggestion to contribute more, and receipts pulled automatically from email reveal deductible charity donations. ([Getting started with Tax Checkup in ChatGPT](../videos/2026-12-15-getting-started-with-tax-checkup-in-chatgpt.md), 2026-12-15, relevance 3/5)
-- Grounding the agent in an existing example improves format fidelity. You give it the team's existing Page by pasting the link or @mentioning it in the composer, and point it at the data sources (Notion, email, Slack). ([Let ChatGPT take on the work you do often](../videos/2026-12-15-let-chatgpt-take-on-the-work-you-do-often.md), 2026-12-15, relevance 4/5)
-- A published Site can be given a natural-language scheduled task, such as updating results daily at 9:00 a.m. from connected data. This turns a one-off artifact into a recurring agent job. ([From notes to polished work with ChatGPT](../videos/2026-12-15-from-notes-to-polished-work-with-chatgpt.md), 2026-12-15, relevance 3/5)
-- In Gemini for Business, skills are invoked with a slash command, files are attached with @, and a plugin bundles multiple skills plus custom agents. Industry plugins exist for legal, finance, healthcare and government services. Skills can also be auto-selected when a prompt matches their domain. ([Teach Gemini how you work: Skills, memory & workflow demos](../videos/2026-12-15-teach-gemini-how-you-work-skills-memory-workflow-demos.md), 2026-12-15, relevance 4/5)
 
 ## Open questions
 
-- Will WebMCP move from origin trial to GA, and will clients beyond ChatGPT and Chrome expose site-registered tools consistently?
-- Daily auto-rescans that let new tools go live without resubmission seem to conflict with the advice to pin connectors. Will hosts default newly appeared tools to blocked or approval-required?
-- How many tools is too many: harness-side filtering and OpenAI's 'no limit', or the ~50-tool ceiling and progressive disclosure?
-- Will extensions (events, skills over MCP, tasks, plugin UI entry points, file upload) converge across clients, or stay host-specific, as MCPJam's capability matrix suggests?
-- Will hooks be standardised via Agent Plugins v1.1's portable tool profile, given Claude Code's 33 events versus Cursor's ~18?
+- Will tool search make large MCP catalogs (500+ tools) safe everywhere, or does the ~50-tool ceiling plus CLI hold for weaker harnesses and on-device models?
+- Which MCP extensions (events, skills over MCP, tasks, file upload, code mode) reach cross-client adoption by the March 2027 spec release, and does the Agent Plugins v1.1 hooks design land?
+- When will WebMCP move from origin trial to GA, and will non-Chrome browsers and agents adopt its consequential and untrusted-content hints?
+- How should approval UI scale: per-call consent vs auto mode with classifiers, given evidence that 'click allow' prompts fail?
+- Does code mode's audit and token advantage survive the security caveat that tool calls from sandboxed runtimes still execute on the host?
 
 ## Changelog
 

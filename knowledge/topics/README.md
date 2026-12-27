@@ -2,17 +2,17 @@
 
 | Topic | Active | Stale | Updated |
 |---|---|---|---|
-| [Agents](agents.md) | 581 | 0 | 2026-12-21 |
-| [Evals](evals.md) | 271 | 0 | 2026-12-21 |
-| [RAG & retrieval](rag.md) | 49 | 0 | 2026-12-21 |
-| [MCP & tools](mcp-tools.md) | 240 | 0 | 2026-12-21 |
-| [Coding agents](coding-agents.md) | 415 | 0 | 2026-12-21 |
-| [UX for AI](ux-for-ai.md) | 456 | 0 | 2026-12-21 |
-| [Infra & cost](infra-cost.md) | 258 | 0 | 2026-12-21 |
-| [Model releases](model-releases.md) | 78 | 0 | 2026-12-21 |
-| [Startups & product](startups-product.md) | 89 | 0 | 2026-12-21 |
-| [Agent memory & context](agent-memory.md) | 153 | 0 | 2026-12-21 |
-| [AI security](ai-security.md) | 228 | 0 | 2026-12-21 |
+| [Agents](agents.md) | 672 | 0 | 2026-12-27 |
+| [Evals](evals.md) | 322 | 0 | 2026-12-27 |
+| [RAG & retrieval](rag.md) | 54 | 0 | 2026-12-27 |
+| [MCP & tools](mcp-tools.md) | 270 | 0 | 2026-12-27 |
+| [Coding agents](coding-agents.md) | 490 | 0 | 2026-12-27 |
+| [UX for AI](ux-for-ai.md) | 542 | 0 | 2026-12-27 |
+| [Infra & cost](infra-cost.md) | 309 | 0 | 2026-12-27 |
+| [Model releases](model-releases.md) | 96 | 0 | 2026-12-27 |
+| [Startups & product](startups-product.md) | 113 | 0 | 2026-12-27 |
+| [Agent memory & context](agent-memory.md) | 179 | 0 | 2026-12-27 |
+| [AI security](ai-security.md) | 265 | 0 | 2026-12-27 |
 
 ## Proposed topics (awaiting approval in `config/topics.yaml`)
 
@@ -53,3 +53,9 @@
 - `accessibility-ai` Accessibility & AI: Voice- and agent-driven computer control for disabled users is a distinct theme that existing UX-for-AI tagging doesn't capture specifically.
 - `agentic-web-standards` Agentic web & browser standards: Browser-level specs like WebMCP, co-browsing and in-page agents are a distinct theme from server-side MCP and recur in web/platform talks.
 - `multi-owner-agent-networks` Multi-owner agent networks: Agent-to-agent collaboration across different human owners, with identity, accountability and delegated authority, is a distinct theme from single-owner multi-agent orchestration.
+- `agent-governance` Agent governance: Enterprise control planes for agents (registries, identity delegation, policy enforcement, gateways, kill switches) are a recurring theme that spans security, observability and ops but is not cleanly covered by a single existing slug.
+- `agent-developer-experience` Agent developer experience (AX for tools): Designing CLIs, MCP servers, help text and docs where the primary user is an agent is a recurring theme not fully captured by mcp-tools or ux-for-ai.
+- `ai-finops` AI FinOps & spend governance: Token spend attribution, forecasting, budgets and ROI across providers and org hierarchies is a growing theme that infra-cost only partly covers.
+- `post-training-rl` Post-training & RL fine-tuning: Fine-tuning and reinforcement learning of agent models is a recurring theme not covered by model-releases or infra-cost.
+- `multiplayer-agents` Multiplayer / collaborative agent workflows: Human-agent-human collaboration patterns (shared threads, handoffs, mentions into agent sessions) are an emerging theme that existing slugs only partly cover.
+- `accessibility` Accessibility: Accessible output from AI-generated UI (semantic HTML, keyboard support, ARIA discipline) is a recurring theme that no existing topic covers.

@@ -2,18 +2,38 @@
 
 > Retrieval-augmented generation, embeddings, search, context engineering over documents.
 
-_49 active · 0 stale · synthesis updated 2026-12-21_
+_54 active · 0 stale · synthesis updated 2026-12-27_
 
 ## Current best understanding
 
-**Curated context beats exhaustive access and naive vector RAG (Nov–Dec 2026).** Teams keep converging on the same pattern: give agents a *map* rather than the territory. Examples include Fivetran's `agents.root` schema, Uber's context graph of where data lives (Dec 2026), Google Knowledge Catalog context graphs and Looker/LookML semantic layers, dataset cards with lineage, and machine-readable primitives catalogs. Each one made agents faster, cheaper and more accurate. An Anthropic-cited result found full access added <1% accuracy at much higher cost. Graph-style traversal (GraphRAG, BigQuery Graph, the Relate embedded Rust graph DB, which now runs in-browser via Wasm) fills gaps that vector similarity misses. Stateful memory needs deduplication and conflict resolution (Vertex AI Memory Bank), not just retrieval. Trust signals such as certified queries (Claude Data), mandatory provenance fields and citation annotations are becoming first-class UI elements. That matters directly for AX citation and approval components.
+**For AX and developer portals, freshness and provenance are the design problem (Dec 2026).**
 
-**Agent-facing search is semantic, extractive and token-dense.** Agent queries average about 12 words, versus about 3 for humans. Exa (Dec 2026) splits its product into Search, Contents, Agent (deep research with cited output) and Monitors. Its highlights are purely extractive, query-conditioned snippets, so rich descriptive queries yield better extracts. Excerpts cost about 16x fewer tokens than raw pages. On ATLAS, semantic retrieval scored about 56%, versus about 28% for keyword search and about 9% for closed-book answers. Agents now web-search before fetching docs URLs, so developer-portal content quality is a leading indicator of AX. Frontier models run 4–8 months stale, which keeps live retrieval essential for APIs and prices.
+*Freshness.* Frontier models run 4-8 months stale (Exa, Dec 10). Live data access was the single biggest factor in Samaya's earnings eval (Nov 9): data that was 11 weeks stale cost 12-15 points, about the gap between two model tiers. Agents now web-search before they web-fetch, even when given a docs URL. That makes your docs content a leading indicator of agent experience quality.
 
-**Infrastructure is simplifying.** Options include warehouse-native vector indexes (BigQuery VECTOR_SEARCH) with hybrid structured filters and managed `file_search` in the Responses API; vLLM is reportedly on par with OpenAI. Teams are also using model-as-SQL-function reranking, tournament reranking and local client-side RAG (VectorSearch.js + EmbeddingGemma + Gemma 4). Recursive externalized context (RLM) extends effective windows to millions of tokens. Pipelines that try deterministic methods first (hash or MinHash dedupe, rule-based classification) cut model costs.
+*Provenance UI.* Treat provenance as a visible part of the interface:
+- Label each value by source and evidence level: user fact, agent assumption, or open decision.
+- Make figures clickable through to their lineage.
+- Use certified-query badges, as Claude Data does (Nov 18).
+- Store source page, confidence and run as NOT NULL provenance fields during extraction.
+
+**Retrieval for agents differs from retrieval for humans.** Agent queries average about 12 words, with dates and versions as constraints, against about 3 for humans. Exa therefore favours semantic retrieval, and on its ATLAS benchmark that setup reached about 56%, versus about 28% for keyword search and about 9% closed-book. Return query-specific extractive excerpts of about 500 characters; raw pages cost roughly 16x more tokens. Exa highlights (Dec 17) do this without an LLM summary.
+
+Managed options now handle chunking and indexing for you:
+- **OpenAI Responses API `file_search`:** hybrid keyword and vector search with file_citation annotations.
+- **Google's Agent Retrieval connector (Dec 22):** pre-indexes a Cloud Storage bucket for cited answers in seconds, with group-scoped access. Drive search only works up to about 100 docs.
+- **Warehouse-native vector indexes**, such as BigQuery VECTOR_SEARCH, which avoid a separate vector DB.
+
+**Curated context beats exhaustive context.**
+- Giving agents access to everything raised accuracy by less than 1% while greatly increasing time spent.
+- Agents work better when you give them a map of what exists rather than letting them crawl. Examples: Uber's context graph, the Fivetran `agents.root` schema, a YAML primitives catalog, and semantic layers such as LookML or Knowledge Catalog with glossary linking.
+- Use graphs (GraphRAG, BigQuery Graph, the Relate embedded database) when vector hits miss related facts. Keep the system of record relational.
+- Memory needs deduplication and conflict resolution (Vertex Memory Bank), not just retrieval.
+- Build pipelines that try cheap deterministic steps first and escalate to a model only for leftovers.
 
 ## Latest active insights
 
+- For multi-file analysis, start from the specific question you want answered (e.g. why orders rose but revenue stayed flat) and ask for a one-page report with a chart plus shown calculations so you can verify the numbers. ([Get the most out of GPT-6.3 Astra](../videos/2026-12-24-get-the-most-out-of-gpt-6-3-astra.md), 2026-12-24, relevance 3/5)
+- Drive search only looks at titles and introductions and makes Gemini open files one by one, which the speaker says works for roughly a hundred documents. The Agent Retrieval connector instead pre-indexes every page from a Cloud Storage bucket for keyword plus semantic search and returns cited answers in seconds, with admins scoping which user groups can access which library. ([Connect Gemini to your data: Search, connectors & no-code apps](../videos/2026-12-22-connect-gemini-to-your-data-search-connectors-no-code-apps.md), 2026-12-22, relevance 4/5)
 - Agents were slow and token-hungry while they searched for data on their own. Building a context graph that tells them where data lives made them faster, cut token use, and the graph is now becoming a core company entity. ([Running agents across Uber](../videos/2026-12-18-running-agents-across-uber.md), 2026-12-18, relevance 3/5)
 - Exa splits its offering by job: Search for query-to-URLs-and-passages, Contents for fetching static pages from cache or crawl, Agent for deep-research-style orchestrated searches with structured cited output, and Monitors for topic or field change feeds on a cadence. Dynamic JavaScript-rendered pages are better handled by a browser tool such as Kernel. ([Build a Personal Agent with Exa Search — Jakub Hojsan, Exa](../videos/2026-12-17-build-a-personal-agent-with-exa-search-jakub-hojsan-exa.md), 2026-12-17, relevance 3/5)
 - Exa highlights are fully extractive, query-conditioned snippets with no LLM summary, which saves context tokens. Agents should therefore write rich, descriptive queries rather than Google-style keywords, because the query shapes what gets extracted. ([Build a Personal Agent with Exa Search — Jakub Hojsan, Exa](../videos/2026-12-17-build-a-personal-agent-with-exa-search-jakub-hojsan-exa.md), 2026-12-17, relevance 3/5)
@@ -37,16 +57,14 @@ _49 active · 0 stale · synthesis updated 2026-12-21_
 - Force structured extraction by passing a Pydantic schema as a JSON-schema tool to Claude, and make provenance mandatory: each field stores source page, confidence and run, enforced with NOT NULL and a foreign key to the document. ([From Filesystems to Databases — Joe Zein, Soal Labs](../videos/2026-12-03-from-filesystems-to-databases-joe-zein-soal-labs.md), 2026-12-03, relevance 3/5)
 - Classify files with rules first (extension, folder path, filename, sheet names) and send only leftovers to a cheap model reading one page; around 10 exclusive classes beats 50-100. ([From Filesystems to Databases — Joe Zein, Soal Labs](../videos/2026-12-03-from-filesystems-to-databases-joe-zein-soal-labs.md), 2026-12-03, relevance 3/5)
 - Structure the pipeline so every stage tries the cheapest deterministic method first and only escalates leftovers to a model; crawl and dedupe use zero model calls. ([From Filesystems to Databases — Joe Zein, Soal Labs](../videos/2026-12-03-from-filesystems-to-databases-joe-zein-soal-labs.md), 2026-12-03, relevance 3/5)
-- Maintain a machine-readable primitives catalog (YAML grouped by surfaces, auth, assistant, runtime, storage, component library) that links each primitive to its code, docs and ADRs, so planning agents can find what exists, what to extend, combine or delete without crawling a huge codebase. ([Closing the Agentic Loop — Kent C. Dodds](../videos/2026-12-02-closing-the-agentic-loop-kent-c-dodds.md), 2026-12-02, relevance 4/5)
-- 'Tournament reranking' groups chunks into cohorts that compete pairwise via thousands of cheap fast calls, promoting winners round by round; it stayed under one second total and gave about 15x speed in their RAG pipeline. ([Your Automation Is Overthinking It — Chibi Vikram & Kevin Bernstein, UiPath](../videos/2026-12-02-your-automation-is-overthinking-it-chibi-vikram-kevin-bernst.md), 2026-12-02, relevance 3/5)
 
 ## Open questions
 
-- Will context graphs and agent schemas (Fivetran AGENTS schema, Uber, Knowledge Catalog) converge on a shared standard, and how should developer portals expose one?
-- How should AX UI surface provenance from extractive snippets versus LLM summaries, such as Exa's condensed cross-result snippet mode now in preview?
-- Does GraphRAG or graph-as-compute measurably beat semantic layers plus hybrid vector search, or is it only easier for multi-hop queries?
-- With agents searching before fetching, what docs structure (excerpt-friendly, llms.txt-like) best optimizes developer portals for agent retrieval?
-- Will recursive or externalized context (RLM) reduce the need for classic chunk-embed-rerank pipelines?
+- Will per-value provenance labels (fact vs assumption vs open decision) converge into a standard AI component pattern for design systems?
+- Do graph context layers (context graphs, Relate, BigQuery Graph) beat a well-curated semantic layer plus hybrid search, or just add maintenance?
+- As agents prefer web search over fetch, how should developer portals structure docs so search-extracted excerpts stay accurate?
+- Can managed retrieval (file_search, Agent Retrieval) keep indexes fresh enough that staleness stops dominating accuracy?
+- Will model-as-SQL-function scoring and tournament reranking replace embedding/vector pipelines at scale?
 
 ## Changelog
 
